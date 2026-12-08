@@ -374,9 +374,12 @@ class GraphExecutor:
         elif state["escalations"]:
             status = ExecutionStatus.ESCALATED
 
+        active_provider = self.model_manager.provider.name
         return ExecutionResult(
             query=query,
             mode=mode,
+            provider=active_provider,
+            data_mode="simulated" if active_provider == "mock" else "live",
             modality="image" if image_bytes is not None else "text",
             image_metadata=image_metadata,
             analysis=analysis,

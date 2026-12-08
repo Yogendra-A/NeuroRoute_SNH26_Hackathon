@@ -204,6 +204,50 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         report["data_mode"] = "simulated" if s.provider == "mock" else "live"
         return report
 
+    @app.get("/api/benchmark/saved")
+    def list_saved_benchmarks() -> dict:
+        results_dir = Path(__file__).resolve().parent.parent / "benchmarks" / "results"
+        if not results_dir.exists():
+            return {"canonical": None, "runs": []}
+        entries = []
+        for p in sorted(results_dir.glob("*.json"), reverse=True):
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                summary = data.get("summary", {})
+                adaptive = summary.get("adaptive", {})
+                entries.append(
+                    {
+                        "filename": p.name,
+                        "is_canonical": p.name == "live_groq_25.json",
+                        "timestamp": data.get("timestamp", ""),
+                        "provider": data.get("provider", "unknown"),
+                        "data_mode": data.get("data_mode", "simulated"),
+                        "dataset": data.get("dataset", "eval_queries.json"),
+                        "total_queries": adaptive.get("total_queries", len(data.get("items", []))),
+                    }
+                )
+            except Exception:  # noqa: BLE001
+                continue
+        entries.sort(key=lambda e: (not e["is_canonical"], e["filename"]))
+        return {"canonical": "live_groq_25.json", "runs": entries}
+
+    @app.get("/api/benchmark/saved/{filename}")
+    def get_saved_benchmark(filename: str) -> dict:
+        if "/" in filename or "\\" in filename or ".." in filename or not filename.endswith(".json"):
+            raise HTTPException(status_code=400, detail="Invalid benchmark filename.")
+        results_dir = (Path(__file__).resolve().parent.parent / "benchmarks" / "results").resolve()
+        target = (results_dir / filename).resolve()
+        if target.parent != results_dir or not target.exists():
+            raise HTTPException(status_code=404, detail=f"Saved benchmark '{filename}' not found.")
+        return json.loads(target.read_text(encoding="utf-8"))
+
+    @app.get("/api/demo/vision-sample")
+    def get_demo_vision_sample():
+        sample_path = Path(__file__).resolve().parent.parent / "data" / "demo_vision_sample.png"
+        if not sample_path.exists():
+            raise HTTPException(status_code=404, detail="Demo vision sample image not found.")
+        return FileResponse(str(sample_path), media_type="image/png", filename="demo_vision_sample.png")
+
     @app.get("/api/settings")
     def get_runtime_settings() -> dict:
         s: Settings = app.state.settings

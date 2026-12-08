@@ -158,3 +158,42 @@ def test_budget_tracker_cannot_be_bypassed():
     r2 = mgr.invoke(ModelRequest(prompt="Hi again", tier=ModelTier.ADVANCED), budget_tracker=tracker)
     assert r2.success is False
     assert "budget exhausted" in (r2.error or "").lower()
+
+
+def test_saved_benchmarks_vision_sample_and_run_data_mode_labels(tmp_path: Path):
+    settings = Settings(
+        provider="mock",
+        db_path=str(tmp_path / "t.db"),
+        kb_path="data/knowledge_base.json",
+    )
+    app = create_app(settings=settings)
+    client = TestClient(app)
+
+    # Saved benchmarks list & load
+    r_list = client.get("/api/benchmark/saved")
+    assert r_list.status_code == 200
+    assert r_list.json()["canonical"] == "live_groq_25.json"
+
+    r_load = client.get("/api/benchmark/saved/live_groq_25.json")
+    assert r_load.status_code == 200
+    assert r_load.json()["data_mode"] == "live"
+
+    # Path traversal blocked
+    r_bad = client.get("/api/benchmark/saved/..%2F..%2F.env")
+    assert r_bad.status_code in (400, 404)
+
+    # Demo vision sample PNG
+    r_img = client.get("/api/demo/vision-sample")
+    assert r_img.status_code == 200
+    assert r_img.headers["content-type"].startswith("image/png")
+
+    # Individual run data_mode & provider label in /api/runs
+    r_infer = client.post("/api/infer", json={"query": "Hello!", "mode": "adaptive"})
+    assert r_infer.status_code == 200
+    assert r_infer.json()["data_mode"] == "simulated"
+    assert r_infer.json()["provider"] == "mock"
+
+    r_runs = client.get("/api/runs")
+    assert r_runs.status_code == 200
+    assert r_runs.json()["runs"][0]["data_mode"] == "simulated"
+    assert r_runs.json()["runs"][0]["provider"] == "mock"

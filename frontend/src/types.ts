@@ -89,6 +89,8 @@ export interface ExecutionResult {
   created_at: string;
   query: string;
   mode: "adaptive" | "baseline";
+  provider?: string;
+  data_mode?: "live" | "simulated";
   modality?: "text" | "image";
   image_metadata?: { filename?: string; mime_type?: string; size_bytes?: number } | null;
   analysis: QueryAnalysis | null;
@@ -115,6 +117,8 @@ export interface RunSummary {
   created_at: string;
   query: string;
   mode: "adaptive" | "baseline";
+  provider?: string;
+  data_mode?: "live" | "simulated";
   modality?: "text" | "image";
   image_metadata?: { filename?: string; mime_type?: string; size_bytes?: number } | null;
   status: ExecutionStatus;
@@ -183,13 +187,27 @@ export interface BenchmarkItem {
 }
 
 export interface BenchmarkReport {
+  timestamp?: string;
   provider: string;
   data_mode: "simulated" | "live";
+  lightweight_model?: string;
+  advanced_model?: string;
+  dataset?: string;
   items: BenchmarkItem[];
   summary: {
     adaptive: BenchmarkModeStats;
     baseline: BenchmarkModeStats;
   };
+}
+
+export interface SavedBenchmarkMeta {
+  filename: string;
+  is_canonical: boolean;
+  timestamp: string;
+  provider: string;
+  data_mode: "simulated" | "live";
+  dataset: string;
+  total_queries: number;
 }
 
 export interface RuntimeSettings {

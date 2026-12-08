@@ -108,7 +108,7 @@ class TelemetryStore:
             "SELECT run_id, created_at, query, mode, status, complexity, risk_level, "
             "model_calls, input_tokens, output_tokens, total_latency_ms, "
             "estimated_cost_usd, confidence_score, escalation_count, failure_count, "
-            "executed_nodes_json, skipped_nodes_json "
+            "executed_nodes_json, skipped_nodes_json, result_json "
             "FROM runs "
         )
         params: list[Any] = []
@@ -126,6 +126,28 @@ class TelemetryStore:
             item = dict(r)
             item["executed_nodes"] = json.loads(item.pop("executed_nodes_json"))
             item["skipped_nodes"] = json.loads(item.pop("skipped_nodes_json"))
+            raw_json = item.pop("result_json", None)
+            provider = "mock"
+            data_mode = "simulated"
+            if raw_json:
+                try:
+                    parsed = json.loads(raw_json)
+                    provider = parsed.get("provider") or "mock"
+                    if not parsed.get("provider"):
+                        # Infer from node trace metadata for legacy Phase 1/2 rows
+                        for tr in parsed.get("node_traces", []):
+                            mid = str(tr.get("metadata", {}).get("model_id", ""))
+                            if "gpt-oss" in mid or "llama" in mid:
+                                provider = "groq"
+                                break
+                            if "gemini" in mid:
+                                provider = "gemini"
+                                break
+                    data_mode = parsed.get("data_mode") or ("simulated" if provider == "mock" else "live")
+                except Exception:  # noqa: BLE001
+                    pass
+            item["provider"] = provider
+            item["data_mode"] = data_mode
             results.append(item)
         return results
 

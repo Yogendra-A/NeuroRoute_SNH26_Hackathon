@@ -224,6 +224,8 @@ class ExecutionResult(BaseModel):
     created_at: str = Field(default_factory=utc_now_iso)
     query: str
     mode: str = Field(description="adaptive | baseline")
+    provider: str = Field(default="mock", description="mock | groq | gemini")
+    data_mode: str = Field(default="simulated", description="live | simulated")
     modality: str = Field(default="text", description="text | image")
     image_metadata: dict[str, Any] | None = None
     analysis: QueryAnalysis | None = None

@@ -296,16 +296,6 @@ class GeminiProvider(ModelProvider):
 
     def generate(self, request: ModelRequest, model_id: str) -> ModelResponse:
         start = time.perf_counter()
-        if request.image_bytes is not None:
-            return ModelResponse(
-                text="",
-                model_id=model_id,
-                provider=self.name,
-                tier=request.tier,
-                latency_ms=round((time.perf_counter() - start) * 1000.0, 3),
-                success=False,
-                error="GroqProvider does not support image attachments directly; configure GEMINI_API_KEY for vision routing.",
-            )
         last_error: str | None = None
         attempts = self._settings.max_retries + 1
 

@@ -1,26 +1,33 @@
 import { useRef, useState } from "react";
 import { AlertTriangle, CheckCircle2, ImagePlus, Play, RotateCcw, ShieldAlert, X } from "lucide-react";
-import { streamInference } from "../api";
+import { fetchDemoVisionSampleBase64, streamInference } from "../api";
 import { ExecutionGraphView } from "../components/ExecutionGraphView";
+import { MarkdownRenderer } from "../components/MarkdownRenderer";
 import type { ExecutionGraph, ExecutionResult, NodeTrace, QueryAnalysis } from "../types";
 
-const PRESET_QUERIES: { label: string; query: string; confidenceThreshold?: number }[] = [
+const PRESET_QUERIES: {
+  label: string;
+  query: string;
+  confidenceThreshold?: number;
+  loadSampleImage?: boolean;
+}[] = [
   { label: "Simple", query: "What is the capital of France?" },
-  { label: "Math Tool", query: "Calculate (1250 * 0.18) + 45" },
+  { label: "Calculator", query: "Calculate (1250 * 0.18) + 45" },
   { label: "Retrieval", query: "What is the NeuroRoute specification for FAISS?" },
   {
-    label: "Parallel + Synthesis",
+    label: "Parallel",
     query: "Explain how NeuroRoute tiered routing reduces cost and calculate 800 * 0.25",
   },
   {
-    label: "Complex High-Risk",
-    query:
-      "Analyze the security and compliance tradeoffs of NeuroRoute SafeCalculator in production and explain why arbitrary eval is prohibited.",
+    label: "Escalation",
+    query: "Summarize NeuroRoute's fallback behavior when a component times out.",
+    confidenceThreshold: 0.99,
   },
   {
-    label: "Escalation",
-    query: "Evaluate a critical production outage where FAISS index fails and explain the NeuroRoute recovery path.",
-    confidenceThreshold: 0.99,
+    label: "Vision",
+    query:
+      "Inspect the attached NeuroRoute architecture diagram and summarize the three inference tiers and their target latencies.",
+    loadSampleImage: true,
   },
 ];
 
@@ -178,9 +185,22 @@ export function PlaygroundPage() {
               <button
                 key={p.label}
                 type="button"
-                onClick={() => {
+                onClick={async () => {
                   setQuery(p.query);
                   setConfidenceThreshold(p.confidenceThreshold ?? 0.65);
+                  if (p.loadSampleImage) {
+                    try {
+                      setMode("adaptive");
+                      const sample = await fetchDemoVisionSampleBase64();
+                      setImageAttachment(sample);
+                      setError(null);
+                    } catch (err) {
+                      setError((err as Error).message);
+                    }
+                  } else {
+                    setImageAttachment(null);
+                    if (fileInputRef.current) fileInputRef.current.value = "";
+                  }
                 }}
                 className="px-2 py-1 rounded border border-[#232830] bg-[#161A20] hover:border-[#303742] text-[11px] text-[#9AA4B2] hover:text-[#E6EAF0] transition-colors cursor-pointer"
               >
@@ -364,7 +384,7 @@ export function PlaygroundPage() {
               activeNodeIds={activeNodes}
               executedNodeIds={result?.executed_nodes ?? []}
               skippedNodeIds={result?.skipped_nodes ?? []}
-              heightClass="h-[310px]"
+              heightClass="h-[370px]"
             />
             {activeGraph && (
               <div className="rounded border border-[#232830] bg-[#0B0D10] px-3 py-2 text-[12px] text-[#9AA4B2]">
@@ -429,8 +449,12 @@ export function PlaygroundPage() {
                 </span>
               )}
             </div>
-            <div className="rounded border border-[#232830] bg-[#0B0D10] p-3 text-[13px] leading-relaxed text-[#E6EAF0] min-h-[96px] whitespace-pre-wrap">
-              {result ? result.final_answer : "Awaiting execution."}
+            <div className="rounded border border-[#232830] bg-[#0B0D10] p-3 min-h-[110px] max-h-[320px] overflow-y-auto">
+              {result ? (
+                <MarkdownRenderer content={result.final_answer} />
+              ) : (
+                <span className="text-[13px] text-[#636D7B]">Awaiting execution.</span>
+              )}
             </div>
 
             {result && result.citations.length > 0 && (

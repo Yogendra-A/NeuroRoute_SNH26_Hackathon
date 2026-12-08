@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { fetchRunDetail, fetchRuns } from "../api";
 import { ExecutionGraphView } from "../components/ExecutionGraphView";
+import { MarkdownRenderer } from "../components/MarkdownRenderer";
 import type { ExecutionResult, RunSummary } from "../types";
 
 export function InspectorPage() {
@@ -118,6 +119,15 @@ export function InspectorPage() {
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-[11px] text-[#14B8A6]">{r.run_id}</span>
                       <div className="flex items-center gap-1.5">
+                        <span
+                          className={`font-mono text-[9px] uppercase px-1.5 py-0.5 rounded border ${
+                            r.data_mode === "live"
+                              ? "border-[#14B8A6]/40 bg-[#14B8A6]/10 text-[#14B8A6]"
+                              : "border-[#303742] bg-[#161A20] text-[#9AA4B2]"
+                          }`}
+                        >
+                          {r.data_mode === "live" ? `LIVE (${r.provider ?? "api"})` : "SIMULATED"}
+                        </span>
                         <span className="font-mono text-[10px] uppercase text-[#9AA4B2] border border-[#232830] px-1.5 py-0.5 rounded">
                           {r.mode}
                         </span>
@@ -159,10 +169,23 @@ export function InspectorPage() {
           ) : (
             <>
               <div className="rounded-md border border-[#232830] bg-[#111418] p-3 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-[12px] uppercase tracking-wider font-medium text-[#9AA4B2]">
-                    Graph Replay
-                  </span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[12px] uppercase tracking-wider font-medium text-[#9AA4B2]">
+                      Graph Replay
+                    </span>
+                    <span
+                      className={`font-mono text-[10px] uppercase px-1.5 py-0.5 rounded border ${
+                        detail.data_mode === "live"
+                          ? "border-[#14B8A6]/40 bg-[#14B8A6]/10 text-[#14B8A6]"
+                          : "border-[#303742] bg-[#161A20] text-[#9AA4B2]"
+                      }`}
+                    >
+                      {detail.data_mode === "live"
+                        ? `LIVE (${detail.provider ?? "api"})`
+                        : `SIMULATED (${detail.provider ?? "mock"})`}
+                    </span>
+                  </div>
                   <span className="font-mono text-[11px] text-[#636D7B]">{detail.created_at}</span>
                 </div>
                 <ExecutionGraphView
@@ -170,8 +193,18 @@ export function InspectorPage() {
                   traces={detail.node_traces}
                   executedNodeIds={detail.executed_nodes}
                   skippedNodeIds={detail.skipped_nodes}
-                  heightClass="h-[250px]"
+                  heightClass="h-[290px]"
                 />
+              </div>
+
+              {/* Final Answer Preview */}
+              <div className="rounded-md border border-[#232830] bg-[#111418] p-3 space-y-1.5">
+                <h3 className="text-[12px] uppercase tracking-wider font-medium text-[#9AA4B2]">
+                  Recorded Response
+                </h3>
+                <div className="rounded border border-[#232830] bg-[#0B0D10] p-2.5 max-h-[180px] overflow-y-auto">
+                  <MarkdownRenderer content={detail.final_answer || "—"} />
+                </div>
               </div>
 
               {/* Node-level Timing & I/O */}

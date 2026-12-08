@@ -3,6 +3,7 @@ import type {
   ExecutionResult,
   RunSummary,
   RuntimeSettings,
+  SavedBenchmarkMeta,
   StreamEvent,
 } from "./types";
 
@@ -75,6 +76,47 @@ export async function runBenchmarkApi(persist = false): Promise<BenchmarkReport>
   });
   if (!res.ok) throw new Error(`Benchmark failed (${res.status})`);
   return (await res.json()) as BenchmarkReport;
+}
+
+export async function fetchSavedBenchmarks(): Promise<{
+  canonical: string | null;
+  runs: SavedBenchmarkMeta[];
+}> {
+  const res = await fetch(`${BASE}/api/benchmark/saved`);
+  if (!res.ok) throw new Error(`Failed to list saved benchmarks (${res.status})`);
+  return (await res.json()) as { canonical: string | null; runs: SavedBenchmarkMeta[] };
+}
+
+export async function loadSavedBenchmark(filename: string): Promise<BenchmarkReport> {
+  const res = await fetch(`${BASE}/api/benchmark/saved/${encodeURIComponent(filename)}`);
+  if (!res.ok) throw new Error(`Failed to load saved benchmark ${filename} (${res.status})`);
+  return (await res.json()) as BenchmarkReport;
+}
+
+export async function fetchDemoVisionSampleBase64(): Promise<{
+  base64: string;
+  mimeType: "image/png";
+  filename: string;
+  sizeBytes: number;
+}> {
+  const res = await fetch(`${BASE}/api/demo/vision-sample`);
+  if (!res.ok) throw new Error(`Failed to load demo vision sample (${res.status})`);
+  const blob = await res.blob();
+  const base64 = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || "");
+      resolve(dataUrl.includes(",") ? dataUrl.split(",", 2)[1] : dataUrl);
+    };
+    reader.onerror = () => reject(new Error("Failed to read demo image"));
+    reader.readAsDataURL(blob);
+  });
+  return {
+    base64,
+    mimeType: "image/png",
+    filename: "demo_vision_sample.png",
+    sizeBytes: blob.size,
+  };
 }
 
 export async function fetchSettings(): Promise<RuntimeSettings> {
