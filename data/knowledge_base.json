@@ -1,0 +1,58 @@
+[
+  {
+    "doc_id": "KB-001",
+    "title": "NeuroRoute Adaptive Inference Overview",
+    "content": "NeuroRoute replaces fixed Input-Model-Output pipelines with a dynamic execution graph constructed per query. Simple factual or greeting queries route directly to a lightweight model, whereas retrieval-dependent or high-risk queries selectively activate FAISS knowledge retrieval, tool execution, response synthesis, and cross-model verification.",
+    "citation": "NeuroRoute Architecture Spec v1.0 (SNH-AI-02), Section 1",
+    "tags": ["neuroroute", "adaptive", "architecture", "snh-ai-02", "graph"]
+  },
+  {
+    "doc_id": "KB-002",
+    "title": "Tiered Model Routing and Cost Optimization",
+    "content": "Tiered inference routing assigns lightweight models (such as 8B parameter or flash-lite models) to low-complexity tasks and reserves 70B or pro-tier models for multi-step reasoning, synthesis, and escalation. Routing 60 to 80 percent of routine traffic to lightweight models can cut inference token cost by over 70 percent while maintaining low end-to-end latency.",
+    "citation": "NeuroRoute Cost & Latency Study, Section 2.1",
+    "tags": ["routing", "cost", "latency", "lightweight", "advanced", "model"]
+  },
+  {
+    "doc_id": "KB-003",
+    "title": "Bounded Escalation and Confidence Signals",
+    "content": "NeuroRoute estimates response quality using measurable signals: retrieval similarity relevance, verification pass status, citation or tool evidence availability, and response completeness. Heuristic confidence scores are never treated as calibrated probabilities. When heuristic confidence falls below the configured threshold and budget remains, the executor triggers bounded escalation to an advanced model.",
+    "citation": "NeuroRoute Reliability & Escalation Policy, Section 3.2",
+    "tags": ["confidence", "escalation", "verification", "budget", "heuristic"]
+  },
+  {
+    "doc_id": "KB-004",
+    "title": "Selective Retrieval with FAISS",
+    "content": "Retrieval-Augmented Generation (RAG) improves factual grounding for domain-specific queries, but running vector search on every trivial prompt adds unnecessary latency. NeuroRoute invokes its FAISS IndexFlatIP vector store only when the query analyzer detects domain entities, policy questions, or explicit citation needs.",
+    "citation": "NeuroRoute Retrieval Design Note, Section 4.1",
+    "tags": ["faiss", "rag", "retrieval", "embeddings", "citations"]
+  },
+  {
+    "doc_id": "KB-005",
+    "title": "Safe Tool Execution Policy",
+    "content": "Arithmetic and quantitative subproblems should be offloaded to deterministic tools rather than relying on autoregressive token prediction. NeuroRoute uses an AST-based SafeCalculator that strictly whitelists numeric constants, basic arithmetic operators, and safe math functions, prohibiting arbitrary code execution such as eval or exec.",
+    "citation": "NeuroRoute Security Guidelines, Section 5.1",
+    "tags": ["calculator", "tool", "security", "ast", "arithmetic"]
+  },
+  {
+    "doc_id": "KB-006",
+    "title": "Execution Telemetry and Auditability",
+    "content": "Every adaptive and baseline run records its constructed execution graph, per-node timings, routing explanations, escalation events, component failures, token usage, and estimated USD cost in SQLite. This telemetry enables transparent cost-quality tradeoff analysis and live dashboard inspection.",
+    "citation": "NeuroRoute Telemetry Schema Spec, Section 6.0",
+    "tags": ["telemetry", "sqlite", "dashboard", "audit", "tracing"]
+  },
+  {
+    "doc_id": "KB-007",
+    "title": "SpectoV National Hackathon SNH-AI-02 Requirements",
+    "content": "Problem statement SNH-AI-02 challenges teams to build a self-optimizing AI inference architecture with at least three computational components or models, dynamic routing, confidence estimation, cost and latency tracking, automatic escalation, and measurable improvement over a fixed baseline pipeline.",
+    "citation": "SpectoV National Hackathon 2026 — AI Track (SNH-AI-02)",
+    "tags": ["snh-ai-02", "spectov", "hackathon", "requirements", "baseline"]
+  },
+  {
+    "doc_id": "KB-008",
+    "title": "Graceful Degradation Under Component Failure",
+    "content": "In production inference graphs, individual nodes such as external model APIs, retrieval indexes, or calculators may fail due to timeouts or malformed input. NeuroRoute isolates node exceptions into structured NodeTrace errors and falls back to alternative tiers or safe error summaries without crashing the host application.",
+    "citation": "NeuroRoute Fault Tolerance Spec, Section 7.3",
+    "tags": ["failure", "resilience", "timeout", "fallback", "graceful"]
+  }
+]

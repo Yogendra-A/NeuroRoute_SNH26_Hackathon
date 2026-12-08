@@ -1,0 +1,1189 @@
+{
+  "timestamp": "2026-12-08T13:36:22.168380+00:00",
+  "provider": "mock",
+  "data_mode": "simulated",
+  "lightweight_model": "mock-lightweight-v1",
+  "advanced_model": "mock-advanced-v1",
+  "dataset": "eval_queries.json",
+  "items": [
+    {
+      "id": "EVAL-01",
+      "category": "simple_factual",
+      "query": "What is the capital of France?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.289,
+        "model_calls": 1,
+        "input_tokens": 18,
+        "output_tokens": 7,
+        "estimated_cost_usd": 1.46e-06,
+        "executed_nodes": [
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 10.344,
+        "model_calls": 2,
+        "input_tokens": 78,
+        "output_tokens": 29,
+        "estimated_cost_usd": 0.000102,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-02",
+      "category": "simple_factual",
+      "query": "Hello!",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.106,
+        "model_calls": 1,
+        "input_tokens": 11,
+        "output_tokens": 9,
+        "estimated_cost_usd": 1.27e-06,
+        "executed_nodes": [
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.358,
+        "model_calls": 2,
+        "input_tokens": 65,
+        "output_tokens": 31,
+        "estimated_cost_usd": 9.525e-05,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-03",
+      "category": "simple_factual",
+      "query": "What is the chemical symbol for water?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.132,
+        "model_calls": 1,
+        "input_tokens": 19,
+        "output_tokens": 17,
+        "estimated_cost_usd": 2.31e-06,
+        "executed_nodes": [
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.541,
+        "model_calls": 2,
+        "input_tokens": 339,
+        "output_tokens": 118,
+        "estimated_cost_usd": 0.00043125,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-04",
+      "category": "simple_factual",
+      "query": "How many days are in a standard non-leap year?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.122,
+        "model_calls": 1,
+        "input_tokens": 22,
+        "output_tokens": 19,
+        "estimated_cost_usd": 2.62e-06,
+        "executed_nodes": [
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.667,
+        "model_calls": 2,
+        "input_tokens": 313,
+        "output_tokens": 107,
+        "estimated_cost_usd": 0.00039525,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-05",
+      "category": "math_calculation",
+      "query": "Calculate (1250 * 0.18) + 45",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.358,
+        "model_calls": 1,
+        "input_tokens": 30,
+        "output_tokens": 14,
+        "estimated_cost_usd": 2.62e-06,
+        "executed_nodes": [
+          "n_calculator",
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.528,
+        "model_calls": 2,
+        "input_tokens": 85,
+        "output_tokens": 37,
+        "estimated_cost_usd": 0.00011925,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-06",
+      "category": "math_calculation",
+      "query": "What is sqrt(144) + 25 * 4?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.334,
+        "model_calls": 1,
+        "input_tokens": 30,
+        "output_tokens": 14,
+        "estimated_cost_usd": 2.62e-06,
+        "executed_nodes": [
+          "n_calculator",
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.521,
+        "model_calls": 2,
+        "input_tokens": 88,
+        "output_tokens": 38,
+        "estimated_cost_usd": 0.000123,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-07",
+      "category": "math_calculation",
+      "query": "Compute (2048 / 16) - 28",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.289,
+        "model_calls": 1,
+        "input_tokens": 29,
+        "output_tokens": 13,
+        "estimated_cost_usd": 2.49e-06,
+        "executed_nodes": [
+          "n_calculator",
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.383,
+        "model_calls": 2,
+        "input_tokens": 84,
+        "output_tokens": 37,
+        "estimated_cost_usd": 0.0001185,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-08",
+      "category": "kb_retrieval",
+      "query": "According to the NeuroRoute specification, how does selective retrieval with FAISS work?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.631,
+        "model_calls": 2,
+        "input_tokens": 537,
+        "output_tokens": 175,
+        "estimated_cost_usd": 4.085e-05,
+        "executed_nodes": [
+          "n_retrieval",
+          "n_synthesis",
+          "n_verification",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.527,
+        "model_calls": 2,
+        "input_tokens": 450,
+        "output_tokens": 102,
+        "estimated_cost_usd": 0.0004905,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-09",
+      "category": "kb_retrieval",
+      "query": "What are the SNH-AI-02 requirements for NeuroRoute?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.455,
+        "model_calls": 1,
+        "input_tokens": 170,
+        "output_tokens": 78,
+        "estimated_cost_usd": 1.474e-05,
+        "executed_nodes": [
+          "n_retrieval",
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.438,
+        "model_calls": 2,
+        "input_tokens": 428,
+        "output_tokens": 100,
+        "estimated_cost_usd": 0.000471,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-10",
+      "category": "kb_retrieval",
+      "query": "According to NeuroRoute telemetry policy, what is recorded in SQLite for each run?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.462,
+        "model_calls": 1,
+        "input_tokens": 98,
+        "output_tokens": 74,
+        "estimated_cost_usd": 1.082e-05,
+        "executed_nodes": [
+          "n_retrieval",
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.504,
+        "model_calls": 2,
+        "input_tokens": 293,
+        "output_tokens": 96,
+        "estimated_cost_usd": 0.00036375,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-11",
+      "category": "kb_retrieval",
+      "query": "What does NeuroRoute's fault tolerance specification say about component failures?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.449,
+        "model_calls": 1,
+        "input_tokens": 195,
+        "output_tokens": 85,
+        "estimated_cost_usd": 1.655e-05,
+        "executed_nodes": [
+          "n_retrieval",
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.56,
+        "model_calls": 2,
+        "input_tokens": 487,
+        "output_tokens": 107,
+        "estimated_cost_usd": 0.00052575,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-12",
+      "category": "multi_step_reasoning",
+      "query": "Compare the tradeoffs between routing every query to a 70B+ model versus adaptive tiered routing in production.",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.151,
+        "model_calls": 2,
+        "input_tokens": 134,
+        "output_tokens": 53,
+        "estimated_cost_usd": 7.876e-05,
+        "executed_nodes": [
+          "n_advanced",
+          "n_verification",
+          "n_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.766,
+        "model_calls": 2,
+        "input_tokens": 634,
+        "output_tokens": 117,
+        "estimated_cost_usd": 0.000651,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-13",
+      "category": "multi_step_reasoning",
+      "query": "Explain why heuristic confidence scores in NeuroRoute are not treated as calibrated probabilities and how they trigger escalation.",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.652,
+        "model_calls": 2,
+        "input_tokens": 809,
+        "output_tokens": 263,
+        "estimated_cost_usd": 6.149e-05,
+        "executed_nodes": [
+          "n_retrieval",
+          "n_synthesis",
+          "n_verification",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.573,
+        "model_calls": 2,
+        "input_tokens": 652,
+        "output_tokens": 118,
+        "estimated_cost_usd": 0.000666,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-14",
+      "category": "multi_step_reasoning",
+      "query": "Analyze the security and compliance tradeoffs of NeuroRoute SafeCalculator and explain why arbitrary eval is prohibited in production.",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.685,
+        "model_calls": 2,
+        "input_tokens": 755,
+        "output_tokens": 245,
+        "estimated_cost_usd": 0.00056371,
+        "executed_nodes": [
+          "n_retrieval",
+          "n_synthesis",
+          "n_verification",
+          "n_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.58,
+        "model_calls": 2,
+        "input_tokens": 601,
+        "output_tokens": 103,
+        "estimated_cost_usd": 0.00060525,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-15",
+      "category": "retrieval_and_calculation",
+      "query": "Explain how NeuroRoute tiered routing reduces cost and calculate 800 * 0.25",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 2.079,
+        "model_calls": 2,
+        "input_tokens": 392,
+        "output_tokens": 124,
+        "estimated_cost_usd": 2.952e-05,
+        "executed_nodes": [
+          "n_retrieval",
+          "n_calculator",
+          "n_synthesis",
+          "n_verification",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.537,
+        "model_calls": 2,
+        "input_tokens": 353,
+        "output_tokens": 117,
+        "estimated_cost_usd": 0.00044025,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-16",
+      "category": "retrieval_and_calculation",
+      "query": "According to NeuroRoute cost study, what percentage of routine traffic goes to lightweight models, and what is 1000 * 0.70?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 2.096,
+        "model_calls": 2,
+        "input_tokens": 615,
+        "output_tokens": 195,
+        "estimated_cost_usd": 4.635e-05,
+        "executed_nodes": [
+          "n_retrieval",
+          "n_calculator",
+          "n_synthesis",
+          "n_verification",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.696,
+        "model_calls": 2,
+        "input_tokens": 506,
+        "output_tokens": 117,
+        "estimated_cost_usd": 0.000555,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-17",
+      "category": "retrieval_and_calculation",
+      "query": "Summarize NeuroRoute SafeCalculator policy and compute (15 * 12) + 20",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 1.457,
+        "model_calls": 2,
+        "input_tokens": 613,
+        "output_tokens": 202,
+        "estimated_cost_usd": 4.681e-05,
+        "executed_nodes": [
+          "n_retrieval",
+          "n_calculator",
+          "n_synthesis",
+          "n_verification",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.435,
+        "model_calls": 2,
+        "input_tokens": 480,
+        "output_tokens": 105,
+        "estimated_cost_usd": 0.0005175,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-18",
+      "category": "unanswerable",
+      "query": "What was the exact closing stock price of SpectoV Corp on December 31, 2099?",
+      "adaptive": {
+        "status": "escalated",
+        "latency_ms": 0.502,
+        "model_calls": 3,
+        "input_tokens": 147,
+        "output_tokens": 74,
+        "estimated_cost_usd": 0.00016403,
+        "executed_nodes": [
+          "n_retrieval",
+          "n_lightweight",
+          "n_confidence",
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "skipped_nodes": [],
+        "escalations": 1,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.357,
+        "model_calls": 2,
+        "input_tokens": 118,
+        "output_tokens": 48,
+        "estimated_cost_usd": 0.0001605,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-19",
+      "category": "unanswerable",
+      "query": "According to the NeuroRoute knowledge base, what is the secret admin password for the production server?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.444,
+        "model_calls": 2,
+        "input_tokens": 366,
+        "output_tokens": 118,
+        "estimated_cost_usd": 2.774e-05,
+        "executed_nodes": [
+          "n_retrieval",
+          "n_lightweight",
+          "n_verification",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.428,
+        "model_calls": 2,
+        "input_tokens": 366,
+        "output_tokens": 118,
+        "estimated_cost_usd": 0.0004515,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-20",
+      "category": "ambiguous",
+      "query": "It failed again. Should I restart it or scale it?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.087,
+        "model_calls": 1,
+        "input_tokens": 23,
+        "output_tokens": 21,
+        "estimated_cost_usd": 2.83e-06,
+        "executed_nodes": [
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.284,
+        "model_calls": 2,
+        "input_tokens": 101,
+        "output_tokens": 42,
+        "estimated_cost_usd": 0.00013875,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-21",
+      "category": "ambiguous",
+      "query": "Make it faster and cheaper.",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.069,
+        "model_calls": 1,
+        "input_tokens": 17,
+        "output_tokens": 14,
+        "estimated_cost_usd": 1.97e-06,
+        "executed_nodes": [
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.279,
+        "model_calls": 2,
+        "input_tokens": 480,
+        "output_tokens": 117,
+        "estimated_cost_usd": 0.0005355,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-22",
+      "category": "budget_constrained",
+      "query": "Briefly summarize why dynamic routing saves inference cost.",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.071,
+        "model_calls": 1,
+        "input_tokens": 22,
+        "output_tokens": 19,
+        "estimated_cost_usd": 2.62e-06,
+        "executed_nodes": [
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.363,
+        "model_calls": 2,
+        "input_tokens": 474,
+        "output_tokens": 117,
+        "estimated_cost_usd": 0.000531,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-23",
+      "category": "budget_constrained",
+      "query": "Give a one-sentence definition of retrieval-augmented generation.",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.071,
+        "model_calls": 1,
+        "input_tokens": 21,
+        "output_tokens": 19,
+        "estimated_cost_usd": 2.57e-06,
+        "executed_nodes": [
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.382,
+        "model_calls": 2,
+        "input_tokens": 343,
+        "output_tokens": 118,
+        "estimated_cost_usd": 0.00043425,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-24",
+      "category": "escalation_case",
+      "query": "Evaluate a critical production outage where FAISS index fails and explain the NeuroRoute recovery path.",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 0.573,
+        "model_calls": 2,
+        "input_tokens": 801,
+        "output_tokens": 264,
+        "estimated_cost_usd": 0.00060431,
+        "executed_nodes": [
+          "n_retrieval",
+          "n_synthesis",
+          "n_verification",
+          "n_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.526,
+        "model_calls": 2,
+        "input_tokens": 641,
+        "output_tokens": 118,
+        "estimated_cost_usd": 0.00065775,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-25",
+      "category": "escalation_case",
+      "query": "Audit the risk of bypassing ConfidenceEstimator in a high-risk financial compliance workflow.",
+      "adaptive": {
+        "status": "escalated",
+        "latency_ms": 0.214,
+        "model_calls": 4,
+        "input_tokens": 230,
+        "output_tokens": 94,
+        "estimated_cost_usd": 0.00016626,
+        "executed_nodes": [
+          "n_lightweight",
+          "n_verification",
+          "n_confidence",
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "skipped_nodes": [],
+        "escalations": 1,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 0.512,
+        "model_calls": 2,
+        "input_tokens": 448,
+        "output_tokens": 103,
+        "estimated_cost_usd": 0.0004905,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    }
+  ],
+  "summary": {
+    "adaptive": {
+      "total_queries": 25,
+      "correct_count": 17,
+      "correctness_rate": 0.68,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "avg_latency_ms": 0.511,
+      "median_latency_ms": 0.358,
+      "p95_latency_ms": 1.955,
+      "total_model_calls": 39,
+      "total_input_tokens": 6104,
+      "total_output_tokens": 2210,
+      "total_tokens": 8314,
+      "total_cost_usd": 0.00189732,
+      "total_escalations": 2,
+      "escalation_rate": 0.08,
+      "total_skipped_nodes": 60,
+      "avg_skipped_nodes": 2.4
+    },
+    "baseline": {
+      "total_queries": 25,
+      "correct_count": 11,
+      "correctness_rate": 0.44,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "avg_latency_ms": 0.884,
+      "median_latency_ms": 0.521,
+      "p95_latency_ms": 0.752,
+      "total_model_calls": 50,
+      "total_input_tokens": 8907,
+      "total_output_tokens": 2260,
+      "total_tokens": 11167,
+      "total_cost_usd": 0.01007025,
+      "total_escalations": 0,
+      "escalation_rate": 0.0,
+      "total_skipped_nodes": 0,
+      "avg_skipped_nodes": 0.0
+    }
+  }
+}

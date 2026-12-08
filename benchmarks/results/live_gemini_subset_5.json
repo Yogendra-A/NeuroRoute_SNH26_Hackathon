@@ -1,0 +1,276 @@
+{
+  "timestamp": "2026-12-08T13:45:18.024548+00:00",
+  "provider": "gemini",
+  "data_mode": "live",
+  "lightweight_model": "gemini-3.5-flash-lite",
+  "advanced_model": "gemini-3.5-flash",
+  "dataset": "eval_queries.json",
+  "items": [
+    {
+      "id": "EVAL-01",
+      "category": "simple_factual",
+      "query": "What is the capital of France?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 5231.545,
+        "model_calls": 1,
+        "input_tokens": 20,
+        "output_tokens": 7,
+        "estimated_cost_usd": 4.8e-06,
+        "executed_nodes": [
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 53929.724,
+        "model_calls": 2,
+        "input_tokens": 89,
+        "output_tokens": 35,
+        "estimated_cost_usd": 3.435e-05,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-02",
+      "category": "simple_factual",
+      "query": "Hello!",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 6469.92,
+        "model_calls": 1,
+        "input_tokens": 15,
+        "output_tokens": 9,
+        "estimated_cost_usd": 5.1e-06,
+        "executed_nodes": [
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 48186.998,
+        "model_calls": 2,
+        "input_tokens": 81,
+        "output_tokens": 39,
+        "estimated_cost_usd": 3.555e-05,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-03",
+      "category": "simple_factual",
+      "query": "What is the chemical symbol for water?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 9379.639,
+        "model_calls": 1,
+        "input_tokens": 21,
+        "output_tokens": 3,
+        "estimated_cost_usd": 3.3e-06,
+        "executed_nodes": [
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 43399.682,
+        "model_calls": 2,
+        "input_tokens": 255,
+        "output_tokens": 24,
+        "estimated_cost_usd": 5.265e-05,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "EVAL-04",
+      "category": "simple_factual",
+      "query": "How many days are in a standard non-leap year?",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 6384.811,
+        "model_calls": 1,
+        "input_tokens": 25,
+        "output_tokens": 14,
+        "estimated_cost_usd": 8.1e-06,
+        "executed_nodes": [
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 29783.634,
+        "model_calls": 2,
+        "input_tokens": 251,
+        "output_tokens": 26,
+        "estimated_cost_usd": 5.325e-05,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "EVAL-05",
+      "category": "math_calculation",
+      "query": "Calculate (1250 * 0.18) + 45",
+      "adaptive": {
+        "status": "success",
+        "latency_ms": 604.069,
+        "model_calls": 1,
+        "input_tokens": 55,
+        "output_tokens": 67,
+        "estimated_cost_usd": 3.23e-05,
+        "executed_nodes": [
+          "n_calculator",
+          "n_lightweight",
+          "n_confidence"
+        ],
+        "skipped_nodes": [
+          "n_escalate_advanced",
+          "n_escalate_verify",
+          "n_confidence_post"
+        ],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      },
+      "baseline": {
+        "status": "success",
+        "latency_ms": 96044.637,
+        "model_calls": 2,
+        "input_tokens": 135,
+        "output_tokens": 67,
+        "estimated_cost_usd": 6.045e-05,
+        "executed_nodes": [
+          "b_retrieval",
+          "b_advanced",
+          "b_verification",
+          "b_confidence"
+        ],
+        "skipped_nodes": [],
+        "escalations": 0,
+        "failures": 0,
+        "failed": false,
+        "correct": true
+      }
+    }
+  ],
+  "summary": {
+    "adaptive": {
+      "total_queries": 5,
+      "correct_count": 4,
+      "correctness_rate": 0.8,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "avg_latency_ms": 5613.997,
+      "median_latency_ms": 6384.811,
+      "p95_latency_ms": 8797.695,
+      "total_model_calls": 5,
+      "total_input_tokens": 136,
+      "total_output_tokens": 100,
+      "total_tokens": 236,
+      "total_cost_usd": 5.36e-05,
+      "total_escalations": 0,
+      "escalation_rate": 0.0,
+      "total_skipped_nodes": 15,
+      "avg_skipped_nodes": 3.0
+    },
+    "baseline": {
+      "total_queries": 5,
+      "correct_count": 4,
+      "correctness_rate": 0.8,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "avg_latency_ms": 54268.935,
+      "median_latency_ms": 48186.998,
+      "p95_latency_ms": 87621.654,
+      "total_model_calls": 10,
+      "total_input_tokens": 811,
+      "total_output_tokens": 191,
+      "total_tokens": 1002,
+      "total_cost_usd": 0.00023625,
+      "total_escalations": 0,
+      "escalation_rate": 0.0,
+      "total_skipped_nodes": 0,
+      "avg_skipped_nodes": 0.0
+    }
+  }
+}

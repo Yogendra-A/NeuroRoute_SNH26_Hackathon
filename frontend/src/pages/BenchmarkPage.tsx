@@ -1,0 +1,255 @@
+import { useState } from "react";
+import { Play } from "lucide-react";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Legend,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { runBenchmarkApi } from "../api";
+import type { BenchmarkReport } from "../types";
+
+export function BenchmarkPage() {
+  const [report, setReport] = useState<BenchmarkReport | null>(null);
+  const [running, setRunning] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleRunBenchmark() {
+    setRunning(true);
+    setError(null);
+    try {
+      const res = await runBenchmarkApi(false);
+      setReport(res);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  const chartData =
+    report?.items.map((item) => ({
+      id: item.id,
+      adaptiveCostMicro: Number((item.adaptive.estimated_cost_usd * 1_000_000).toFixed(2)),
+      baselineCostMicro: Number((item.baseline.estimated_cost_usd * 1_000_000).toFixed(2)),
+      adaptiveCalls: item.adaptive.model_calls,
+      baselineCalls: item.baseline.model_calls,
+      adaptiveLatency: Number(item.adaptive.latency_ms.toFixed(2)),
+      baselineLatency: Number(item.baseline.latency_ms.toFixed(2)),
+    })) ?? [];
+
+  const adaptive = report?.summary.adaptive;
+  const baseline = report?.summary.baseline;
+
+  const costReductionPct =
+    adaptive && baseline && baseline.total_cost_usd > 0
+      ? (((baseline.total_cost_usd - adaptive.total_cost_usd) / baseline.total_cost_usd) * 100).toFixed(1)
+      : null;
+
+  return (
+    <div className="space-y-4 max-w-[1440px]">
+      {/* Control Header */}
+      <div className="rounded-md border border-[#232830] bg-[#111418] p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <h2 className="text-[14px] font-semibold text-[#E6EAF0]">
+              Adaptive vs. Fixed Baseline Evaluation
+            </h2>
+            {report && (
+              <span
+                className={`font-mono text-[10px] uppercase px-1.5 py-0.5 rounded border ${
+                  report.data_mode === "live"
+                    ? "border-[#14B8A6]/40 bg-[#14B8A6]/10 text-[#14B8A6]"
+                    : "border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]"
+                }`}
+              >
+                {report.data_mode === "live"
+                  ? `LIVE (${report.provider})`
+                  : `SIMULATED (${report.provider})`}
+              </span>
+            )}
+          </div>
+          <p className="text-[12px] text-[#9AA4B2]">
+            Evaluates both pipelines on the 25 labeled queries in <code className="font-mono text-[#E6EAF0]">data/eval_queries.json</code>.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleRunBenchmark}
+          disabled={running}
+          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#14B8A6] hover:bg-[#0D9488] disabled:opacity-50 text-[#0B0D10] text-[12px] font-semibold cursor-pointer"
+        >
+          <Play className="h-3.5 w-3.5" />
+          {running ? "Running Benchmark..." : "Run Evaluation Suite"}
+        </button>
+      </div>
+
+      {error && (
+        <div className="rounded border border-[#EF4444]/40 bg-[#EF4444]/10 px-3 py-2 text-[12px] text-[#EF4444]">
+          {error}
+        </div>
+      )}
+
+      {!report ? (
+        <div className="rounded-md border border-[#232830] bg-[#111418] p-8 text-center text-[13px] text-[#636D7B]">
+          Click &ldquo;Run Evaluation Suite&rdquo; to execute live or simulated comparison metrics.
+        </div>
+      ) : (
+        <>
+          {/* Summary KPI Strip */}
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+            <KpiCard
+              label="Total Cost"
+              value={`$${adaptive!.total_cost_usd.toFixed(6)}`}
+              sub={`Base: $${baseline!.total_cost_usd.toFixed(6)}${costReductionPct ? ` (-${costReductionPct}%)` : ""}`}
+            />
+            <KpiCard
+              label="Model Calls"
+              value={`${adaptive!.total_model_calls}`}
+              sub={`Baseline: ${baseline!.total_model_calls}`}
+            />
+            <KpiCard
+              label="Total Tokens"
+              value={`${adaptive!.total_tokens}`}
+              sub={`Baseline: ${baseline!.total_tokens}`}
+            />
+            <KpiCard
+              label="Avg / Median Latency"
+              value={`${adaptive!.avg_latency_ms.toFixed(1)} ms`}
+              sub={`Med: ${(adaptive!.median_latency_ms ?? adaptive!.avg_latency_ms).toFixed(1)}ms | p95: ${(adaptive!.p95_latency_ms ?? adaptive!.avg_latency_ms).toFixed(1)}ms`}
+            />
+            <KpiCard
+              label="Correctness"
+              value={`${adaptive!.correct_count}/${adaptive!.total_queries}`}
+              sub={`Baseline: ${baseline!.correct_count}/${baseline!.total_queries} | Esc: ${adaptive!.total_escalations ?? 0}`}
+            />
+          </div>
+
+          {/* Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="rounded-md border border-[#232830] bg-[#111418] p-4 space-y-3">
+              <h3 className="text-[12px] uppercase tracking-wider font-medium text-[#9AA4B2]">
+                Estimated Cost per Query (micro-USD)
+              </h3>
+              <div className="h-[240px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={chartData}>
+                    <CartesianGrid stroke="#1C2129" strokeDasharray="3 3" vertical={false} />
+                    <XAxis
+                      dataKey="id"
+                      interval="preserveStartEnd"
+                      stroke="#636D7B"
+                      tick={{ fontSize: 10, fontFamily: "JetBrains Mono" }}
+                    />
+                    <YAxis stroke="#636D7B" tick={{ fontSize: 11, fontFamily: "JetBrains Mono" }} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#111418",
+                        border: "1px solid #232830",
+                        borderRadius: "4px",
+                        fontSize: "12px",
+                        fontFamily: "JetBrains Mono",
+                      }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: "11px" }} />
+                    <Bar dataKey="adaptiveCostMicro" name="Adaptive (uUSD)" fill="#14B8A6" radius={[2, 2, 0, 0]} />
+                    <Bar dataKey="baselineCostMicro" name="Baseline (uUSD)" fill="#64748B" radius={[2, 2, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="rounded-md border border-[#232830] bg-[#111418] p-4 space-y-3">
+              <h3 className="text-[12px] uppercase tracking-wider font-medium text-[#9AA4B2]">
+                Model Calls per Query
+              </h3>
+              <div className="h-[240px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={chartData}>
+                    <CartesianGrid stroke="#1C2129" strokeDasharray="3 3" vertical={false} />
+                    <XAxis
+                      dataKey="id"
+                      interval="preserveStartEnd"
+                      stroke="#636D7B"
+                      tick={{ fontSize: 10, fontFamily: "JetBrains Mono" }}
+                    />
+                    <YAxis allowDecimals={false} stroke="#636D7B" tick={{ fontSize: 11, fontFamily: "JetBrains Mono" }} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#111418",
+                        border: "1px solid #232830",
+                        borderRadius: "4px",
+                        fontSize: "12px",
+                        fontFamily: "JetBrains Mono",
+                      }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: "11px" }} />
+                    <Bar dataKey="adaptiveCalls" name="Adaptive Calls" fill="#14B8A6" radius={[2, 2, 0, 0]} />
+                    <Bar dataKey="baselineCalls" name="Baseline Calls" fill="#64748B" radius={[2, 2, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+
+          {/* Detailed Table */}
+          <div className="rounded-md border border-[#232830] bg-[#111418] overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-[#232830] text-[11px] uppercase tracking-wider text-[#636D7B] whitespace-nowrap">
+                  <th className="py-2.5 px-3 font-medium">ID</th>
+                  <th className="py-2.5 px-3 font-medium">Category</th>
+                  <th className="py-2.5 px-3 font-medium">Adaptive Nodes</th>
+                  <th className="py-2.5 px-3 font-medium">Calls (A/B)</th>
+                  <th className="py-2.5 px-3 font-medium">Cost (A/B)</th>
+                  <th className="py-2.5 px-3 font-medium">Correct (A/B)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#232830] text-[12px]">
+                {report.items.map((row) => (
+                  <tr key={row.id} className="hover:bg-[#161A20]">
+                    <td className="py-2 px-3 font-mono text-[#14B8A6] whitespace-nowrap">{row.id}</td>
+                    <td className="py-2 px-3 font-mono text-[#9AA4B2] whitespace-nowrap">{row.category}</td>
+                    <td className="py-2 px-3 font-mono text-[11px] text-[#E6EAF0]">
+                      {row.adaptive.executed_nodes.join(" -> ")}
+                    </td>
+                    <td className="py-2 px-3 font-mono text-[#E6EAF0] whitespace-nowrap">
+                      {row.adaptive.model_calls} / {row.baseline.model_calls}
+                    </td>
+                    <td className="py-2 px-3 font-mono text-[#E6EAF0] whitespace-nowrap">
+                      ${row.adaptive.estimated_cost_usd.toFixed(6)} / ${row.baseline.estimated_cost_usd.toFixed(6)}
+                    </td>
+                    <td className="py-2 px-3 font-mono whitespace-nowrap">
+                      <span className={row.adaptive.correct ? "text-[#22C55E]" : "text-[#EF4444]"}>
+                        {row.adaptive.correct ? "PASS" : "FAIL"}
+                      </span>
+                      {" / "}
+                      <span className={row.baseline.correct ? "text-[#22C55E]" : "text-[#EF4444]"}>
+                        {row.baseline.correct ? "PASS" : "FAIL"}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function KpiCard({ label, value, sub }: { label: string; value: string; sub: string }) {
+  return (
+    <div className="rounded-md border border-[#232830] bg-[#111418] p-3">
+      <div className="text-[10px] uppercase tracking-wider text-[#636D7B] font-medium">{label}</div>
+      <div className="mt-1 font-mono text-[16px] font-semibold text-[#E6EAF0]">{value}</div>
+      <div className="mt-0.5 font-mono text-[11px] text-[#9AA4B2]">{sub}</div>
+    </div>
+  );
+}
