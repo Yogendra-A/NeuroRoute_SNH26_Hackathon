@@ -54,7 +54,7 @@ Official challenge: dynamically decide per input which model should run, whether
 - **Retrieval & Tools:** Local L2-normalized dense embedder, FAISS (`IndexFlatIP` with exact NumPy fallback), AST-whitelisted `SafeCalculator`
 - **Persistence:** SQLite (`data/telemetry.db`)
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, `@xyflow/react` (React Flow), `recharts`, `lucide-react`
-- **Testing:** `pytest` (24 unit, integration, security, and regression tests)
+- **Testing:** `pytest` (25 unit, integration, security, and regression tests)
 
 ---
 
@@ -83,7 +83,7 @@ Open `http://127.0.0.1:8000` in your browser.
 ### Manual Commands
 
 ```powershell
-# Run all 24 automated tests
+# Run all 25 automated tests
 python -m pytest -v
 
 # Run 25-query benchmark CLI
@@ -154,6 +154,14 @@ Full methodology and caveats are documented in [`docs/EVALUATION.md`](docs/EVALU
 3. **Execution Inspector (Graph Replay & Trace Waterfall):** [`docs/screenshots/03_execution_inspector.png`](docs/screenshots/03_execution_inspector.png)
 4. **Benchmark Lab (25-Query Live Comparison):** [`docs/screenshots/04_benchmark_lab.png`](docs/screenshots/04_benchmark_lab.png)
 5. **Settings & Provider Status:** [`docs/screenshots/05_settings_providers.png`](docs/screenshots/05_settings_providers.png)
+
+---
+
+## Hackathon Submission
+
+- **Track:** SpectoV National Hackathon 2026 (SNH'26) — AI Track (`SNH-AI-02`)
+- **Final Presentation:** [`docs/presentation/NeuroRoute.pptx`](docs/presentation/NeuroRoute.pptx)
+- **Compliance & Evaluation:** [`docs/REQUIREMENTS_MATRIX.md`](docs/REQUIREMENTS_MATRIX.md) | [`docs/EVALUATION.md`](docs/EVALUATION.md)
 
 ---
 
